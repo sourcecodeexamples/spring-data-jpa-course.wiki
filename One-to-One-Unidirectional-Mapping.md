@@ -41,14 +41,6 @@ public class Order {
     @UpdateTimestamp
     private Date lastUpdated;
 
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "order")
-//    private Set<OrderItem> orderItems = new HashSet<>();
-
-//    @ManyToOne
-//    @JoinColumn(name = "customer_id")
-//    private User customer;
-//
-
     // Unidirectional
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "billing_address_id", referencedColumnName = "id")
@@ -201,11 +193,6 @@ public class Address {
 
     @Column(name="zip_code")
     private String zipCode;
-
-    // bidirectional
-    //@OneToOne (mappedBy = "billingAddress")
-    //@PrimaryKeyJoinColumn
-   // private Order order;
 
     public Long getId() {
         return id;
