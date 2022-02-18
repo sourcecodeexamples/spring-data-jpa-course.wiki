@@ -191,10 +191,6 @@ public class Address {
     @Column(name="zip_code")
     private String zipCode;
 
-    // bidirectional
-    //@OneToOne (mappedBy = "billingAddress")
-    //@PrimaryKeyJoinColumn
-
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", referencedColumnName = "id")
     private Order order;
