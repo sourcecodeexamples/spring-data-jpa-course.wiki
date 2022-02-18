@@ -277,7 +277,7 @@ public class Address {
     }
 }
 ```
-# OneToOneMappingTest
+# OneToOneUnidirectionalMappingTest
 ```java
 package net.javaguides.springdatajpacourse.repository;
 
@@ -291,14 +291,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.math.BigDecimal;
 
 @SpringBootTest
-public class OneToOneMappingTest {
+public class OneToOneUnidirectionalMappingTest {
 
     @Autowired
     private OrderRepository orderRepository;
 
     @Test
-    void oneToOneUnidirectionalMapping(){
-
+    void saveOrderOperation(){
         // create Order object
         Order order = new Order();
 
@@ -318,9 +317,20 @@ public class OneToOneMappingTest {
 
         // save both order and address ( Cascade type - ALL)
         orderRepository.save(order);
+    }
 
+    @Test
+    void fetchOrderOperation(){
         // display Order information
 
+        // fetch order with it's address
+        Order order1 = orderRepository.findById(1L).get();
+
+        System.out.println(order1.toString());
+    }
+
+    @Test
+    void updateOrderOperation(){
         // fetch order with it's address
         Order order1 = orderRepository.findById(1L).get();
 
@@ -332,11 +342,15 @@ public class OneToOneMappingTest {
 
         // update order along with that address
         orderRepository.save(order1);
+    }
 
+    @Test
+    void deleteOrderOperation(){
         // remove order with it's address
         orderRepository.deleteById(1L);
     }
 }
+
 ```
 ## Cascading the one-to-one persist operation
 The CascadeType.PERSIST comes along with the CascadeType.ALL configuration, so we only have to persist the Order entity, and the associated Address entity is persisted as well:
