@@ -40,19 +40,6 @@ public class Order {
     @UpdateTimestamp
     private Date lastUpdated;
 
-//    @OneToMany(cascade = CascadeType.ALL, mappedBy = "order")
-//    private Set<OrderItem> orderItems = new HashSet<>();
-
-//    @ManyToOne
-//    @JoinColumn(name = "customer_id")
-//    private User customer;
-//
-
-    // Unidirectional
-//    @OneToOne(cascade = CascadeType.ALL)
-//    @JoinColumn(name = "billing_address_id", referencedColumnName = "id")
-//    private Address billingAddress;
-
     @OneToOne(cascade = CascadeType.ALL, mappedBy = "order", fetch = FetchType.LAZY)
     private Address billingAddress;
 
