@@ -10,5 +10,5 @@ Added @JoinCloumn
 ```
 # OrderItem.java
 No change
-# OneToManyUnidirectionalMappingTest
+# OneToManyMappingTest
 No Change
