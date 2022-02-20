@@ -191,7 +191,7 @@ public class Address {
     @Column(name="zip_code")
     private String zipCode;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "order_id", referencedColumnName = "id")
     private Order order;
 
@@ -283,6 +283,9 @@ public class OneToOneBidirectionalMappingTest {
     @Autowired
     private OrderRepository orderRepository;
 
+    @Autowired
+    private AddressRepository addressRepository;
+
     @Test
     void saveOrderOperation(){
         // create Order object
@@ -307,34 +310,66 @@ public class OneToOneBidirectionalMappingTest {
     }
 
     @Test
-    void fetchOrderOperation(){
+    void fetchBillingAddressOperation(){
         // display Order information
 
-        // fetch order with it's address
-        Order order1 = orderRepository.findById(1L).get();
+        // fetching address will also fetch associated order details
+        Address address = addressRepository.findById(1L).get();
 
-        System.out.println(order1.toString());
+        System.out.println(address);
     }
 
     @Test
-    void updateOrderOperation(){
+    void updateAddressOperation(){
         // fetch order with it's address
-        Order order1 = orderRepository.findById(1L).get();
+        Address address = addressRepository.findById(1L).get();
+        address.setZipCode("11047");
 
-        System.out.println(order1.toString());
+        address.getOrder().setStatus("DELIVERED");
 
-        order1.setStatus("DELIVERED");
-
-        order1.getBillingAddress().setZipCode("11047");
-
-        // update order along with that address
-        orderRepository.save(order1);
+        // update address along with it's order
+        addressRepository.save(address);
     }
 
     @Test
     void deleteOrderOperation(){
-        // remove order with it's address
-        orderRepository.deleteById(1L);
+        // remove address will also remove oder
+        addressRepository.deleteById(1L);
     }
 }
+
+```
+## Load Address will also load associated order
+```java
+    @Test
+    void fetchBillingAddressOperation(){
+        // display Order information
+
+        // fetching address will also fetch associated order details
+        Address address = addressRepository.findById(1L).get();
+
+        System.out.println(address);
+    }
+```
+## update Address will also update associated order
+```java
+    @Test
+    void updateAddressOperation(){
+        // fetch order with it's address
+        Address address = addressRepository.findById(1L).get();
+        address.setZipCode("11047");
+
+        address.getOrder().setStatus("DELIVERED");
+
+        // update address along with it's order
+        addressRepository.save(address);
+    }
+```
+## delete order will also delete associated order
+```java
+    @Test
+    void deleteOrderOperation(){
+        // remove address will also remove oder
+        addressRepository.deleteById(1L);
+    }
 ```
