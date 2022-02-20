@@ -176,6 +176,51 @@ public class Order {
     }
 }
 ```
+### Changes in Order.java class
+Added orderItems field
+```
+    // one to many unidirectional mapping
+    // default fetch type for OneToMany: LAZY
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private Set<OrderItem> orderItems = new HashSet<>();
+```
+Added getter/setter for orderItems field:
+```
+    public Set<OrderItem> getOrderItems() {
+        return orderItems;
+    }
+
+    public void setOrderItems(Set<OrderItem> orderItems) {
+        this.orderItems = orderItems;
+    }
+```
+Added add() method to add order item
+```java
+    public void add(OrderItem item) {
+
+        if (item != null) {
+            if (orderItems == null) {
+                orderItems = new HashSet<>();
+            }
+
+            orderItems.add(item);
+           // item.setOrder(this);
+        }
+    }
+```
+Added getTotalAmount() method to get total amount for order
+```java
+public BigDecimal getTotalAmount()
+	{
+		BigDecimal amount = new BigDecimal("0.0");
+		for (OrderItem item : this.orderItems)
+		{
+			amount = amount.add(item.getPrice());
+		}
+		return amount;
+	}
+
+```
 # OrderItem
 ```java
 package net.javaguides.springdatajpacourse.entity;
@@ -260,7 +305,7 @@ public class OrderItem {
 }
 
 ```
-# OneToManyUnidirectionalMappingTest
+# OneToManyMappingTest
 ```java
 package net.javaguides.springdatajpacourse.repository;
 
