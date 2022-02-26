@@ -1,6 +1,6 @@
 # Order.java
 
-```java
+```
 package net.javaguides.springdatajpacourse.entity;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -165,7 +165,7 @@ public class Order {
 }
 ```
 # Address
-```java
+```
 package net.javaguides.springdatajpacourse.entity;
 
 import javax.persistence.*;
@@ -264,8 +264,29 @@ public class Address {
     }
 }
 ```
+# OrderRepository.java
+```
+package net.javaguides.springdatajpacourse.repository;
+
+import net.javaguides.springdatajpacourse.entity.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface OrderRepository extends JpaRepository<Order, Long>{
+	Order findByOrderTrackingNumber(String orderTrackingNumber);
+}
+```
+# AddressRepository
+```
+package net.javaguides.springdatajpacourse.repository;
+
+import net.javaguides.springdatajpacourse.entity.Address;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AddressRepository extends JpaRepository<Address, Long> {
+}
+```
 # OneToOneUnidirectionalMappingTest
-```java
+```
 package net.javaguides.springdatajpacourse.repository;
 
 import net.javaguides.springdatajpacourse.entity.Address;
@@ -341,7 +362,7 @@ public class OneToOneUnidirectionalMappingTest {
 ```
 ## Cascading the one-to-one persist operation
 The CascadeType.PERSIST comes along with the CascadeType.ALL configuration, so we only have to persist the Order entity, and the associated Address entity is persisted as well:
-```java
+```
  // create Order object
         Order order = new Order();
 
@@ -362,6 +383,7 @@ The CascadeType.PERSIST comes along with the CascadeType.ALL configuration, so w
         // save both order and address ( Cascade type - ALL)
         orderRepository.save(order);
 ```
+
 ## Cascading the one-to-one merge operation
 The CascadeType.MERGE is inherited from the CascadeType.ALL setting, so we only have to merge the Order entity and the associated Address is merged as well:
 ```
