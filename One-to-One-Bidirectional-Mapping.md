@@ -1,5 +1,5 @@
 # Order.java
-```java
+```
 package net.javaguides.springdatajpacourse.entity;
 
 import org.hibernate.annotations.CreationTimestamp;
@@ -162,7 +162,7 @@ public class Order {
 }
 ```
 # Address
-```java
+```
 package net.javaguides.springdatajpacourse.entity;
 
 import javax.persistence.*;
@@ -266,7 +266,7 @@ public class Address {
 }
 ```
 # OneToOneBidirectionalMappingTest
-```java
+```
 package net.javaguides.springdatajpacourse.repository;
 
 import net.javaguides.springdatajpacourse.entity.Address;
@@ -340,7 +340,7 @@ public class OneToOneBidirectionalMappingTest {
 
 ```
 ## Load Address will also load associated order
-```java
+```
     @Test
     void fetchBillingAddressOperation(){
         // display Order information
@@ -352,7 +352,7 @@ public class OneToOneBidirectionalMappingTest {
     }
 ```
 ## update Address will also update associated order
-```java
+```
     @Test
     void updateAddressOperation(){
         // fetch order with it's address
@@ -366,7 +366,7 @@ public class OneToOneBidirectionalMappingTest {
     }
 ```
 ## delete order will also delete associated order
-```java
+```
     @Test
     void deleteOrderOperation(){
         // remove address will also remove oder
