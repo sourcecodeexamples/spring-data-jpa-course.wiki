@@ -43,6 +43,7 @@ public class Order {
     // one to many unidirectional mapping
     // default fetch type for OneToMany: LAZY
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @JoinColumn(name = "order_id", referencedColumnName = "id")
     private Set<OrderItem> orderItems = new HashSet<>();
 
 //    @ManyToOne
